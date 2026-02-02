@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Glaud Data</title>
+<style>
+:root {
+  --bg-main: #212129;
+  --bg-secondary: #323949;
+  --title-color: #F3E6B8;
+  --icon-color: #ECD9DE;
+  --text-color: #eaeaea;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-color);
+}
+
+/* Header */
+header {
+  padding:60px 10%;
+  text-align:center;
+}
+header h1 {
+  font-size:48px;
+  color: var(--title-color);
+  margin-bottom:10px;
+}
+header p {
+  color: var(--icon-color);
+  font-size:18px;
+  letter-spacing:1px;
+}
+
+/* About Section */
+section {
+  padding:70px 10%;
+}
+.about {
+  background-color: var(--bg-secondary);
+  border-radius: 20px;
+  padding: 50px;
+  line-height:1.8;
+}
+.about h2 {
+  color: var(--title-color);
+  margin-bottom:20px;
+}
+.about p {
+  margin-bottom:20px;
+  font-size:16px;
+}
+
+/* Tools Section */
+.tools {
+  text-align:center;
+}
+.tools h2 {
+  color: var(--title-color);
+  margin-bottom:40px;
+}
+.tool-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap:30px;
+}
+.tool {
+  background-color: var(--bg-secondary);
+  border-radius: 18px;
+  padding:25px;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.tool:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.tool img {
+  width:60px;
+  margin-bottom:15px;
+}
+.tool h3 {
+  color: var(--icon-color);
+}
+.fake-link {
+  margin-top:10px;
+  font-size:14px;
+  color:#aaa;
+}
+
+/* Contact Section */
+.contact {
+  background-color: var(--bg-secondary);
+  padding:50px;
+  border-radius:20px;
+  margin-top:50px;
+}
+.contact h2 {
+  color: var(--title-color);
+  margin-bottom:30px;
+}
+.contact p {
+  margin-bottom:15px;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+}
+.contact p img {
+  width:20px;
+  height:20px;
+  margin-right:10px;
+}
+
+/* Footer */
+footer {
+  text-align:center;
+  padding:40px;
+  color:#aaa;
+  font-size:14px;
+}
+
+/* Excel App Window */
+#app-window {
+  display:none;
+  position: fixed;
+  top:50px;
+  left:50%;
+  transform: translateX(-50%);
+  width:80%;
+  height:70%;
+  background:#323949;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.7);
+  padding:20px;
+  z-index:999;
+  color:#fff;
+}
+#app-window h2 {
+  margin:0;
+}
+#app-window button {
+  background:var(--title-color);
+  border:none;
+  padding:5px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+#app-content {
+  margin-top:20px;
+  font-size:16px;
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Glaud Data</h1>
+  <p>Data Skills That Matter</p>
+</header>
+
+<section class="about">
+  <h2>من نحن | About Us</h2>
+  <p>
+    <strong>Glaud — Data Skills That Matter</strong><br>
+    منصة Glaud هي بيئة عمل احترافية وُجدت لإنهاء تشتت أدوات البيانات وتوحيدها في مكان واحد.
+    هدفنا هو تسهيل رحلة التعامل مع البيانات عبر توفير مساحة تجمع كل ما يحتاجه المستخدم،
+    مما يسهل عملية المعالجة وتحويل الأرقام إلى قرارات واقعية بأقل جهد ممكن.
+    في Glaud، لا نقدم مجرد أدوات، بل نبني بيئة متكاملة تجعل من مهارات البيانات قوة ملموسة.
+  </p>
+  <p>
+    <strong>Glaud — Data Skills That Matter</strong><br>
+    Glaud is a professional workspace created to unify the fragmented data ecosystem.
+    Our goal is to simplify the data journey by providing a streamlined space for everything
+    a user needs, making it easier to process data and transform numbers into actionable insights
+    with minimal effort. At Glaud, we don’t just offer tools; we build an integrated environment
+    where data skills become a tangible power.
+  </p>
+</section>
+
+<section class="tools">
+  <h2>Integrated Data Tools</h2>
+  <div class="tool-grid">
+
+    <!-- ChatGPT -->
+    <div class="tool" onclick="demo('ChatGPT')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg">
+      <h3>ChatGPT</h3>
+      <div class="fake-link">AI Assistant </div>
+    </div>
+
+    <!-- Excel (Interactive) -->
+    <div class="tool" onclick="openApp('Excel')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg">
+      <h3>Excel</h3>
+      <div class="fake-link">Data Processing </div>
+    </div>
+
+    <!-- MySQL -->
+    <div class="tool" onclick="demo('MySQL')">
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/dd/MySQL_logo.svg">
+      <h3>MySQL</h3>
+      <div class="fake-link">Database Querying </div>
+    </div>
+
+    <!-- Python -->
+    <div class="tool" onclick="demo('Python')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg">
+      <h3>Python</h3>
+      <div class="fake-link">Data Analysis </div>
+    </div>
+
+    <!-- Additional Tools -->
+    <div class="tool" onclick="demo('Tableau')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Tableau_Logo.png">
+      <h3>Tableau</h3>
+      <div class="fake-link">Data Visualization </div>
+    </div>
+
+    <div class="tool" onclick="demo('Power BI')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg">
+      <h3>Power BI</h3>
+      <div class="fake-link">Business Intelligence </div>
+    </div>
+
+    <div class="tool" onclick="demo('Oracle')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg">
+      <h3>Oracle</h3>
+      <div class="fake-link">Enterprise Database </div>
+    </div>
+
+    <div class="tool" onclick="demo('Data Cleaning')">
+      <img src="https://cdn-icons-png.flaticon.com/512/4149/4149677.png">
+      <h3>Data Cleaning</h3>
+      <div class="fake-link">Data Preparation </div>
+    </div>
+
+    <div class="tool" onclick="demo('PostgreSQL')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg">
+      <h3>PostgreSQL</h3>
+      <div class="fake-link">Relational Database </div>
+    </div>
+
+    <div class="tool" onclick="demo('Grafana')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Grafana_logo.svg">
+      <h3>Grafana</h3>
+      <div class="fake-link">Monitoring & Dashboards </div>
+    </div>
+
+    <div class="tool" onclick="demo('Storytelling')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+      <h3>Storytelling</h3>
+      <div class="fake-link">Insight Communication </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Excel App Window -->
+<div id="app-window">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 id="app-title"></h2>
+    <button onclick="closeApp()">X</button>
+  </div>
+  <div id="app-content">
+    <p>مرحبًا بك في نافذة <span id="app-title-text"></span> الوهمية!</p>
+    <p>يمكنك هنا توضيح فكرة الربط الكامل داخل المنصة، كأن التطبيق مفتوح وجاهز للعمل.</p>
+    <p>كل الإجراءات داخل هذه النسخة هي عرض توضيحي فقط.</p>
+  </div>
+</div>
+
+<section class="contact">
+  <h2>تواصل معنا | Contact Us</h2>
+  <p><img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"> <a href="mailto:support@glauddata.com"></a></p>
+  <p><img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png"> <a href="mailto:help@glauddata.com"></p>
+</section>
+
+<footer>
+  © 2026 Glaud Data — Data Skills That Matter
+</footer>
+
+<script>
+function demo(toolName){
+  alert(toolName + "\n\nهذا انتقال تجريبي لشرح فكرة الربط الكامل داخل منصة Glaud.\nفي النسخة النهائية يتم فتح الأداة مباشرة داخل بيئة العمل.");
+}
+
+function openApp(appName){
+  document.getElementById('app-window').style.display = 'block';
+  document.getElementById('app-title').innerText = appName;
+  document.getElementById('app-title-text').innerText = appName;
+}
+
+function closeApp(){
+  document.getElementById('app-window').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
